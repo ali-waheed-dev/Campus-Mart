@@ -1,0 +1,127 @@
+tablename: Cart
+indexname: Cart_pkey
+indexdef: CREATE UNIQUE INDEX "Cart_pkey" ON public."Cart" USING btree (id)
+
+tablename: Cart
+indexname: Cart_userId_key
+indexdef: CREATE UNIQUE INDEX "Cart_userId_key" ON public."Cart" USING btree ("userId")
+
+tablename: CartItem
+indexname: CartItem_cartId_productId_key
+indexdef: CREATE UNIQUE INDEX "CartItem_cartId_productId_key" ON public."CartItem" USING btree ("cartId", "productId")
+
+tablename: CartItem
+indexname: CartItem_pkey
+indexdef: CREATE UNIQUE INDEX "CartItem_pkey" ON public."CartItem" USING btree (id)
+
+tablename: CartItem
+indexname: CartItem_productId_idx
+indexdef: CREATE INDEX "CartItem_productId_idx" ON public."CartItem" USING btree ("productId")
+
+tablename: Category
+indexname: Category_parentId_idx
+indexdef: CREATE INDEX "Category_parentId_idx" ON public."Category" USING btree ("parentId")
+
+tablename: Category
+indexname: Category_path_key
+indexdef: CREATE UNIQUE INDEX "Category_path_key" ON public."Category" USING btree (path)
+
+tablename: Category
+indexname: Category_pkey
+indexdef: CREATE UNIQUE INDEX "Category_pkey" ON public."Category" USING btree (id)
+
+tablename: Order
+indexname: Order_buyerId_createdAt_idx
+indexdef: CREATE INDEX "Order_buyerId_createdAt_idx" ON public."Order" USING btree ("buyerId", "createdAt")
+
+tablename: Order
+indexname: Order_pkey
+indexdef: CREATE UNIQUE INDEX "Order_pkey" ON public."Order" USING btree (id)
+
+tablename: Order
+indexname: Order_status_idx
+indexdef: CREATE INDEX "Order_status_idx" ON public."Order" USING btree (status)
+
+tablename: OrderItem
+indexname: OrderItem_orderId_idx
+indexdef: CREATE INDEX "OrderItem_orderId_idx" ON public."OrderItem" USING btree ("orderId")
+
+tablename: OrderItem
+indexname: OrderItem_pkey
+indexdef: CREATE UNIQUE INDEX "OrderItem_pkey" ON public."OrderItem" USING btree (id)
+
+tablename: OrderItem
+indexname: OrderItem_productId_idx
+indexdef: CREATE INDEX "OrderItem_productId_idx" ON public."OrderItem" USING btree ("productId")
+
+tablename: Product
+indexname: Product_categoryId_status_idx
+indexdef: CREATE INDEX "Product_categoryId_status_idx" ON public."Product" USING btree ("categoryId", status)
+
+tablename: Product
+indexname: Product_pkey
+indexdef: CREATE UNIQUE INDEX "Product_pkey" ON public."Product" USING btree (id)
+
+tablename: Product
+indexname: Product_slug_key
+indexdef: CREATE UNIQUE INDEX "Product_slug_key" ON public."Product" USING btree (slug)
+
+tablename: Product
+indexname: Product_vendorId_idx
+indexdef: CREATE INDEX "Product_vendorId_idx" ON public."Product" USING btree ("vendorId")
+
+tablename: ProductImage
+indexname: ProductImage_pkey
+indexdef: CREATE UNIQUE INDEX "ProductImage_pkey" ON public."ProductImage" USING btree (id)
+
+tablename: ProductImage
+indexname: ProductImage_productId_position_key
+indexdef: CREATE UNIQUE INDEX "ProductImage_productId_position_key" ON public."ProductImage" USING btree ("productId", "position")
+
+tablename: Review
+indexname: Review_pkey
+indexdef: CREATE UNIQUE INDEX "Review_pkey" ON public."Review" USING btree (id)
+
+tablename: Review
+indexname: Review_productId_userId_key
+indexdef: CREATE UNIQUE INDEX "Review_productId_userId_key" ON public."Review" USING btree ("productId", "userId")
+
+tablename: Review
+indexname: Review_userId_idx
+indexdef: CREATE INDEX "Review_userId_idx" ON public."Review" USING btree ("userId")
+
+tablename: User
+indexname: User_email_key
+indexdef: CREATE UNIQUE INDEX "User_email_key" ON public."User" USING btree (email)
+
+tablename: User
+indexname: User_pkey
+indexdef: CREATE UNIQUE INDEX "User_pkey" ON public."User" USING btree (id)
+
+tablename: Vendor
+indexname: Vendor_ownerId_idx
+indexdef: CREATE INDEX "Vendor_ownerId_idx" ON public."Vendor" USING btree ("ownerId")
+
+tablename: Vendor
+indexname: Vendor_pkey
+indexdef: CREATE UNIQUE INDEX "Vendor_pkey" ON public."Vendor" USING btree (id)
+
+tablename: Vendor
+indexname: Vendor_slug_key
+indexdef: CREATE UNIQUE INDEX "Vendor_slug_key" ON public."Vendor" USING btree (slug)
+
+tablename: Vendor
+indexname: Vendor_status_idx
+indexdef: CREATE INDEX "Vendor_status_idx" ON public."Vendor" USING btree (status)
+
+tablename: WishlistItem
+indexname: WishlistItem_pkey
+indexdef: CREATE UNIQUE INDEX "WishlistItem_pkey" ON public."WishlistItem" USING btree ("userId", "productId")
+
+tablename: WishlistItem
+indexname: WishlistItem_productId_idx
+indexdef: CREATE INDEX "WishlistItem_productId_idx" ON public."WishlistItem" USING btree ("productId")
+
+tablename: _prisma_migrations
+indexname: _prisma_migrations_pkey
+indexdef: CREATE UNIQUE INDEX _prisma_migrations_pkey ON public._prisma_migrations USING btree (id)

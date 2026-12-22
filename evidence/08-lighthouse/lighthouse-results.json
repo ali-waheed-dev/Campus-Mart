@@ -1,0 +1,6 @@
+{
+  "status": "NOT COLLECTED",
+  "reason": "No local Lighthouse or Lighthouse CI executable found; no audit run.",
+  "scores": null
+}
+

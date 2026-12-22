@@ -1,0 +1,72 @@
+{
+  "collectedAt": "2026-12-21T14:14:53.315Z",
+  "version": [
+    {
+      "server_version": "18.7 (70668ff2)"
+    }
+  ],
+  "counts": [
+    {
+      "table": "Cart",
+      "count": "2"
+    },
+    {
+      "table": "CartItem",
+      "count": "0"
+    },
+    {
+      "table": "Category",
+      "count": "16"
+    },
+    {
+      "table": "Order",
+      "count": "5004"
+    },
+    {
+      "table": "OrderItem",
+      "count": "5004"
+    },
+    {
+      "table": "Product",
+      "count": "2002"
+    },
+    {
+      "table": "ProductImage",
+      "count": "2000"
+    },
+    {
+      "table": "Review",
+      "count": "2000"
+    },
+    {
+      "table": "User",
+      "count": "515"
+    },
+    {
+      "table": "Vendor",
+      "count": "54"
+    },
+    {
+      "table": "WishlistItem",
+      "count": "2001"
+    }
+  ],
+  "migrations": [
+    {
+      "migration_name": "202612180001_marketplace",
+      "finished": true,
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261218124200_add_auth_fields",
+      "finished": true,
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261218220000_add_cart",
+      "finished": true,
+      "rolled_back": false
+    }
+  ]
+}
+

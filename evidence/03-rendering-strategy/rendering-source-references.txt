@@ -1,0 +1,31 @@
+src/app\(auth)\register\page.tsx:1:import { Suspense } from "react";
+src/app\(auth)\register\page.tsx:5:export default function Page(){return <div className="auth-card"><Logo/><h1>Join CampusMart</h1><p>Make your campus marketplace profile.</p><Suspense><AuthForm register/></Suspense></div>}
+src/app\(marketing)\page.tsx:7:export const revalidate = 60;
+src/app\(auth)\login\page.tsx:1:import { Suspense } from "react";
+src/app\(auth)\login\page.tsx:52:          <Suspense fallback={<p>Loading login form…</p>}><AuthForm register={false} /></Suspense>
+src/app\(streams)\products\[id]\reviews\page.tsx:1:import { Suspense } from "react";
+src/app\(streams)\products\[id]\reviews\page.tsx:6:export const dynamic = "force-dynamic";
+src/app\(streams)\products\[id]\reviews\page.tsx:13:    <Suspense fallback={<ReviewsSkeleton/>}><ProductReviews productId={id}/></Suspense>
+src/app\(shop)\cart\page.tsx:7:export const dynamic = "force-dynamic";
+src/app\(shop)\help\page.tsx:1:import { Suspense } from "react";
+src/app\(shop)\help\page.tsx:7:export const dynamic = "error";
+src/app\(shop)\help\page.tsx:14:    <Suspense fallback={<div className="help-list">{articles.map(article => <Link key={article.slug} href={"/help/" + article.slug}><span><small className="eyebrow">{article.category}</small><br/><strong>{article.title}</strong></span></Link>)}</div>}><HelpTopics/></Suspense>
+src/app\(shop)\help\[...slug]\page.tsx:5:export const dynamic = "error";
+src/app\(shop)\help\[...slug]\page.tsx:6:export const dynamicParams = false;
+src/app\(shop)\help\[...slug]\page.tsx:7:export function generateStaticParams() {
+src/app\(shop)\categories\[...path]\page.tsx:5:export const revalidate = 60;
+src/app\(shop)\categories\[...path]\page.tsx:6:export async function generateStaticParams() { return []; }
+src/app\(shop)\checkout\page.tsx:7:export const dynamic = "force-dynamic";
+src/app\(shop)\vendors\page.tsx:6:export const dynamic = "force-dynamic";
+src/app\(shop)\checkout\confirmation\page.tsx:9:export const dynamic = "force-dynamic";
+src/app\(shop)\products\page.tsx:4:export const revalidate = 60;
+src/app\(shop)\products\[id]\page.tsx:12:export const revalidate = 60;
+src/app\(shop)\products\[id]\page.tsx:13:export async function generateStaticParams() { return []; }
+src/app\(workspace)\account\layout.tsx:4:export const dynamic = "force-dynamic";
+src/app\(workspace)\admin\layout.tsx:4:export const dynamic = "force-dynamic";
+src/app\(workspace)\vendor\layout.tsx:5:export const dynamic = "force-dynamic";
+src/app\(workspace)\account\[[...path]]\page.tsx:20:export const dynamic = "force-dynamic";
+src/app\(shop)\vendors\[slug]\page.tsx:7:export const revalidate = 60;
+src/app\(shop)\vendors\[slug]\page.tsx:8:export async function generateStaticParams() { return []; }
+src/app\api\products\[id]\stock\route.ts:4:export const dynamic = "force-dynamic";
+

@@ -1,0 +1,7 @@
+source,pattern,interpretation
+"src/lib/marketplace.ts:16","review.groupBy","Batch aggregation observed in source"
+"src/lib/marketplace.ts:60","product.findMany with select","Relation loading; SQL count not measured"
+"src/lib/orders.ts:51","Promise.all","Independent operations in parallel"
+"src/lib/orders.ts:141","per-item loop","Per-item work; runtime count not measured"
+"src/lib/reports.ts:31","Promise.all","Independent report reads"
+

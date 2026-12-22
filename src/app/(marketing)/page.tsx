@@ -1,0 +1,17 @@
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight, ShieldCheck, MapPin, Handshake, ShoppingBag, Sparkles, GraduationCap } from "lucide-react";
+import { cachedPublicCategories as getPublicCategories, cachedPublicProducts as getPublicProducts, cachedPublicVendors as getPublicVendors } from "@/lib/public-marketplace-cache";
+import { PublicProductGrid } from "@/components/product-card";
+import { CategoryCard, SectionHeading, VendorCard } from "@/components/ui";
+export const revalidate = 60;
+export default async function Home(){const [categories,trending,recent,vendors]=await Promise.all([getPublicCategories(),getPublicProducts({size:4,sort:"rating"}),getPublicProducts({size:4}),getPublicVendors("",4)]);return <>
+<section className="hero-wrap"><div className="container"><div className="hero"><div className="hero-copy"><div className="hero-kicker"><span/> THE CAMPUS MARKETPLACE</div><h1>Campus finds,<br/><em>made simple.</em></h1><p>Buy, sell and discover student essentials from your campus community. Your next great find is just around the corner.</p><div className="hero-actions"><Link className="button light" href="/products">Explore marketplace <ArrowRight size={18}/></Link><Link className="hero-link" href="/register">Start selling <ArrowUpRight size={16}/></Link></div></div><div className="hero-image"><Image src="/images/hero.jpg" alt="Laptop and notebook on a warm, sunlit study desk" fill priority sizes="(max-width: 800px) 100vw, 50vw" className="cover"/><div className="hero-badge"><span><GraduationCap size={21}/></span><div><strong>Student community</strong><small>Local pickup, real connections</small></div></div></div></div></div></section>
+<section className="container section"><SectionHeading eyebrow="BROWSE BY INTEREST" title="Shop by category" href="/products" link="All products"/><div className="category-grid">{categories.map(c=><CategoryCard key={c.slug} category={c}/>)}</div></section>
+<section className="container section"><SectionHeading eyebrow="POPULAR ON CAMPUS" title="Trending finds" href="/products?sort=rating"/><PublicProductGrid items={trending.items}/></section>
+<section className="soft-section"><div className="container section"><SectionHeading eyebrow="JUST LISTED" title="Fresh on the marketplace" href="/products"/><PublicProductGrid items={recent.items}/></div></section>
+<section className="container section"><SectionHeading eyebrow="THE PEOPLE BEHIND THE LISTINGS" title="Featured student vendors" href="/vendors"/><div className="vendor-grid">{vendors.map(v=><VendorCard key={v.slug} vendor={v}/>)}</div></section>
+<section className="container section"><SectionHeading eyebrow="GETTING STARTED" title="How CampusMart works"/><div className="steps">{[{icon:ShoppingBag,title:"Discover",text:"Browse useful items listed by students near you."},{icon:Handshake,title:"Connect",text:"Choose a listing and reserve it for campus pickup."},{icon:MapPin,title:"Pick up",text:"Meet your seller at an agreed campus location."}].map(({icon:Icon,title,text},i)=><article key={title}><div className="step-icon"><Icon size={24}/></div><small>0{i+1}</small><h3>{title}</h3><p>{text}</p></article>)}</div></section>
+<section className="container trust"><ShieldCheck size={32}/><div><h2>Built around your community</h2><p>Check seller details, meet in public campus spaces and use our help centre for guidance.</p></div><Link href="/help/safety" className="outline-button">Safety guide <Sparkles size={16}/></Link></section>
+</>}
+

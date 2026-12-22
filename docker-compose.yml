@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-campusmart}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-campusmart}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - campusmart_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-campusmart} -d ${POSTGRES_DB:-campusmart}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  campusmart_pg:
+

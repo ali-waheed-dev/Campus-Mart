@@ -1,0 +1,87 @@
+Collection time: 2026-12-21T19:13:17.5117647+05:00
+node node_modules/typescript/bin/tsc --noEmit --incremental false
+Exit: 0; no output
+
+npm run lint
+Exit: 1
+
+> campusmart@1.0.0 lint
+> eslint .
+
+
+D:\Semester 6\Advanced Web\final project\.github\modernize\.runtime\agent-hooks\guardModernizeDelegation.mjs
+    1:8   warning  'crypto' is defined but never used               @typescript-eslint/no-unused-vars
+  214:10  warning  'serializedToolInput' is defined but never used  @typescript-eslint/no-unused-vars
+  225:44  warning  'toolInput' is defined but never used            @typescript-eslint/no-unused-vars
+  426:43  warning  'payload' is defined but never used              @typescript-eslint/no-unused-vars
+
+D:\Semester 6\Advanced Web\final project\collect-neon-db-evidence.ts
+  22:47  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Semester 6\Advanced Web\final project\src\components\reserve.tsx
+  27:7  warning  Do not use `window.location.href` to navigate to internal Next.js pages. Use `redirect()` in the render phase, or `useRouter().push()` in Client Components' event handlers instead. See: [URL OMITTED]  @next/next/no-location-assign-relative-destination
+
+D:\Semester 6\Advanced Web\final project\src\components\wishlist-button.tsx
+  24:7  warning  Do not use `window.location.href` to navigate to internal Next.js pages. Use `redirect()` in the render phase, or `useRouter().push()` in Client Components' event handlers instead. See: [URL OMITTED]  @next/next/no-location-assign-relative-destination
+
+✖ 7 problems (1 error, 6 warnings)
+
+
+
+Initial sandbox DB tests: failed to connect; retried with network access.
+
+npm run test:db
+Exit: 0
+
+> campusmart@1.0.0 test:db
+> tsx --test prisma/marketplace.test.ts
+
+(node:9612) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See [URL OMITTED] for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ seed counts match the documented dataset (2286.208ms)
+✔ seed listings have owners, categories and images (1775.7386ms)
+✔ seed order totals match their line items (615.2704ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5668.1681
+
+
+npx tsx --test prisma/public-marketplace.test.ts
+Exit: 0
+(node:15680) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See [URL OMITTED] for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ catalogue pages contain database listings and respect price filters (2090.9852ms)
+✔ listing detail and review aggregates correspond to the catalogue (945.6603ms)
+✔ category and vendor searches return matching listings (956.5469ms)
+✔ vendor discovery returns current approved stores in stable recent-update order (830.9829ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5714.9045
+
+
+Reservation concurrency: NOT COLLECTED; writes fixtures.
+

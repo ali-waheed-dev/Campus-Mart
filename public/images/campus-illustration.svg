@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 780">
+<defs>
+ <linearGradient id="wall" x2="0.8" y2="1"><stop stop-color="#71a4ff"/><stop offset="1" stop-color="#16489f"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#3965be"/><stop offset="1" stop-color="#123b84"/></linearGradient>
+ <pattern id="windows" width="48" height="70" patternUnits="userSpaceOnUse">
+  <path d="M10 57V23Q24 9 38 23V57Z" fill="#17468d" stroke="#7faeff" stroke-width="3"/>
+  <path d="M24 17V57M10 37H38" stroke="#76a7f7" stroke-width="2"/>
+  <path d="M5 62H43" stroke="#8bb8ff" stroke-width="3"/>
+ </pattern>
+</defs>
+<path d="M0 695L900 620V780H0Z" fill="#194da4"/>
+<g opacity=".9">
+ <path d="M30 402L630 326 900 398V673L30 728Z" fill="url(#wall)"/>
+ <path d="M30 402L630 326 900 398 900 432 30 465Z" fill="url(#roof)"/>
+ <path d="M45 468L883 426V670L45 717Z" fill="url(#windows)" opacity=".85"/>
+ <path d="M30 470L900 431M30 550L900 507M30 630L900 581M30 710L900 662" stroke="#91b8ff" stroke-width="5" opacity=".7"/>
+ <path d="M510 228L632 199 729 229V670L510 684Z" fill="url(#wall)"/>
+ <path d="M521 253L628 228 714 251V652L521 666Z" fill="url(#windows)"/>
+ <path d="M499 227L632 193 741 224 728 241 631 217 510 249Z" fill="#73a5fa"/>
+ <path d="M514 220L630 105 729 219 633 192Z" fill="url(#roof)"/>
+ <path d="M630 105L630 83 638 80 638 113Z" fill="#3164b6"/>
+ <path d="M531 274L631 248 712 270" fill="none" stroke="#9bc3ff" stroke-width="5"/>
+ <ellipse cx="630" cy="228" rx="12" ry="15" fill="#d1e2ff" stroke="#245aaf" stroke-width="4"/>
+ <path d="M631 219V229L638 233" stroke="#245aaf" stroke-width="2" fill="none"/>
+</g>
+<g fill="#16458e" opacity=".85">
+ <path d="M0 735V579Q22 529 47 570Q73 520 103 573Q138 544 160 594Q194 577 212 624V735Z"/>
+ <path d="M710 701V565Q732 521 763 558Q792 512 819 555Q849 522 870 564Q891 530 900 552V701Z"/>
+</g>
+<path d="M0 742Q260 701 489 727T900 688V780H0Z" fill="#103b87"/>
+</svg>

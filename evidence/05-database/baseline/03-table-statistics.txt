@@ -1,0 +1,71 @@
+table_name: OrderItem
+estimated_rows: 5004
+total_size: 1016 kB
+seq_scan: 14
+idx_scan: 12
+
+table_name: Order
+estimated_rows: 5004
+total_size: 960 kB
+seq_scan: 15
+idx_scan: 5021
+
+table_name: Product
+estimated_rows: 2002
+total_size: 768 kB
+seq_scan: 231
+idx_scan: 11164
+
+table_name: Review
+estimated_rows: 2000
+total_size: 616 kB
+seq_scan: 24
+idx_scan: 311
+
+table_name: WishlistItem
+estimated_rows: 2001
+total_size: 440 kB
+seq_scan: 13
+idx_scan: 0
+
+table_name: ProductImage
+estimated_rows: 2000
+total_size: 392 kB
+seq_scan: 11
+idx_scan: 304
+
+table_name: User
+estimated_rows: 515
+total_size: 200 kB
+seq_scan: 23
+idx_scan: 9097
+
+table_name: Vendor
+estimated_rows: 54
+total_size: 112 kB
+seq_scan: 460
+idx_scan: 39473
+
+table_name: Category
+estimated_rows: 16
+total_size: 64 kB
+seq_scan: 21
+idx_scan: 2530
+
+table_name: Cart
+estimated_rows: 2
+total_size: 48 kB
+seq_scan: 12
+idx_scan: 1
+
+table_name: CartItem
+estimated_rows: 0
+total_size: 32 kB
+seq_scan: 16
+idx_scan: 1
+
+table_name: _prisma_migrations
+estimated_rows: 3
+total_size: 32 kB
+seq_scan: 5
+idx_scan: 6

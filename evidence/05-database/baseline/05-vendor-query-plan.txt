@@ -1,0 +1,63 @@
+QUERY PLAN: Limit  (cost=56.64..56.69 rows=20 width=167) (actual time=7.320..7.324 rows=20.00 loops=1)
+
+QUERY PLAN:   Output: "Product".id, "Product"."vendorId", "Product"."categoryId", "Product".title, "Product".slug, "Product".description, "Product"."priceCents", "Product".stock, "Product".status, "Product"."createdAt", "Product"."updatedAt"
+
+QUERY PLAN:   Buffers: shared read=43 dirtied=41
+
+QUERY PLAN:   InitPlan 1
+
+QUERY PLAN:     ->  Limit  (cost=0.00..0.05 rows=1 width=17) (actual time=0.641..0.642 rows=1.00 loops=1)
+
+QUERY PLAN:           Output: "Vendor".id
+
+QUERY PLAN:           Buffers: shared read=1 dirtied=1
+
+QUERY PLAN:           ->  Seq Scan on public."Vendor"  (cost=0.00..2.67 rows=52 width=17) (actual time=0.641..0.641 rows=1.00 loops=1)
+
+QUERY PLAN:                 Output: "Vendor".id
+
+QUERY PLAN:                 Filter: ("Vendor".status = 'APPROVED'::"VendorStatus")
+
+QUERY PLAN:                 Buffers: shared read=1 dirtied=1
+
+QUERY PLAN:   ->  Sort  (cost=56.59..56.69 rows=39 width=167) (actual time=7.318..7.320 rows=20.00 loops=1)
+
+QUERY PLAN:         Output: "Product".id, "Product"."vendorId", "Product"."categoryId", "Product".title, "Product".slug, "Product".description, "Product"."priceCents", "Product".stock, "Product".status, "Product"."createdAt", "Product"."updatedAt"
+
+QUERY PLAN:         Sort Key: "Product"."createdAt" DESC
+
+QUERY PLAN:         Sort Method: quicksort  Memory: 35kB
+
+QUERY PLAN:         Buffers: shared read=43 dirtied=41
+
+QUERY PLAN:         ->  Bitmap Heap Scan on public."Product"  (cost=4.58..55.56 rows=39 width=167) (actual time=2.447..7.292 rows=40.00 loops=1)
+
+QUERY PLAN:               Output: "Product".id, "Product"."vendorId", "Product"."categoryId", "Product".title, "Product".slug, "Product".description, "Product"."priceCents", "Product".stock, "Product".status, "Product"."createdAt", "Product"."updatedAt"
+
+QUERY PLAN:               Recheck Cond: ("Product"."vendorId" = (InitPlan 1).col1)
+
+QUERY PLAN:               Filter: ("Product".status = 'PUBLISHED'::"ProductStatus")
+
+QUERY PLAN:               Rows Removed by Filter: 1
+
+QUERY PLAN:               Heap Blocks: exact=40
+
+QUERY PLAN:               Buffers: shared read=43 dirtied=41
+
+QUERY PLAN:               ->  Bitmap Index Scan on "Product_vendorId_idx"  (cost=0.00..4.57 rows=39 width=0) (actual time=1.748..1.748 rows=41.00 loops=1)
+
+QUERY PLAN:                     Index Cond: ("Product"."vendorId" = (InitPlan 1).col1)
+
+QUERY PLAN:                     Index Searches: 1
+
+QUERY PLAN:                     Buffers: shared read=3 dirtied=1
+
+QUERY PLAN: Query Identifier: -801646154408759180
+
+QUERY PLAN: Planning:
+
+QUERY PLAN:   Buffers: shared hit=9 read=6 dirtied=2
+
+QUERY PLAN: Planning Time: 3.800 ms
+
+QUERY PLAN: Execution Time: 7.413 ms

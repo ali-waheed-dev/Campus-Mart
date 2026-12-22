@@ -1,0 +1,11 @@
+Collected 2026-12-21T19:13:17.5117647+05:00
+Command: node -e (read installed package.json versions and process.version)
+next 16.5.3
+react 19.3.1
+typescript 6.0.3
+prisma 7.10.1
+@prisma/client 7.10.1
+next-auth 5.0.0-beta.32
+pg 8.23.1
+node v24.11.0
+

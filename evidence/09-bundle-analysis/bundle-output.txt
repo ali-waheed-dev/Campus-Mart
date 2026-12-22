@@ -1,0 +1,60 @@
+Command: Get-ChildItem -LiteralPath '.next/static/chunks' -Recurse -File | Sort-Object Length -Descending | Select-Object -First 15 Name,Length
+Name     : 0g5gr1rmbo2ou.js
+Length   : 404257
+
+
+Name     : 1_u-2gdd5cbtm.js
+Length   : 234545
+
+
+Name     : 1jg1le7i4yonj.js
+Length   : 181339
+
+
+Name     : 0cz1d0mv5g_q7.js
+Length   : 112594
+
+
+Name     : 31pw7vnwtud4y.js
+Length   : 36704
+
+
+Name     : 30qwv1063h58z.css
+Length   : 25831
+
+
+Name     : 2pi4hfh9rfcpv.js
+Length   : 25369
+
+
+Name     : 3u9dflnfkappw.js
+Length   : 23177
+
+
+Name     : 2jt_b9dib_gkd.js
+Length   : 20114
+
+
+Name     : 1ru4sy1vk02cg.js
+Length   : 18745
+
+
+Name     : 2foqkh9tyz5cq.js
+Length   : 18509
+
+
+Name     : 1uiugktiq-ad2.js
+Length   : 18029
+
+
+Name     : 41_auz2v0mt9t.js
+Length   : 17960
+
+
+Name     : 2cs23umfb9lp5.js
+Length   : 15801
+
+
+Name     : 13mv4fmnu8ii3.js
+Length   : 14133
+

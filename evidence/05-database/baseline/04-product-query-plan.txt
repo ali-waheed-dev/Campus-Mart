@@ -1,0 +1,65 @@
+QUERY PLAN: Limit  (cost=82.94..82.99 rows=20 width=167) (actual time=1.816..1.818 rows=0.00 loops=1)
+
+QUERY PLAN:   Output: "Product".id, "Product"."vendorId", "Product"."categoryId", "Product".title, "Product".slug, "Product".description, "Product"."priceCents", "Product".stock, "Product".status, "Product"."createdAt", "Product"."updatedAt"
+
+QUERY PLAN:   Buffers: shared hit=6 read=3 dirtied=1
+
+QUERY PLAN:   InitPlan 1
+
+QUERY PLAN:     ->  Limit  (cost=16.15..16.15 rows=1 width=64) (actual time=0.653..0.654 rows=1.00 loops=1)
+
+QUERY PLAN:           Output: "Category".id, "Category".name
+
+QUERY PLAN:           Buffers: shared hit=3 read=1 dirtied=1
+
+QUERY PLAN:           ->  Sort  (cost=16.15..17.17 rows=410 width=64) (actual time=0.652..0.653 rows=1.00 loops=1)
+
+QUERY PLAN:                 Output: "Category".id, "Category".name
+
+QUERY PLAN:                 Sort Key: "Category".name
+
+QUERY PLAN:                 Sort Method: top-N heapsort  Memory: 25kB
+
+QUERY PLAN:                 Buffers: shared hit=3 read=1 dirtied=1
+
+QUERY PLAN:                 ->  Seq Scan on public."Category"  (cost=0.00..14.10 rows=410 width=64) (actual time=0.635..0.637 rows=16.00 loops=1)
+
+QUERY PLAN:                       Output: "Category".id, "Category".name
+
+QUERY PLAN:                       Buffers: shared read=1 dirtied=1
+
+QUERY PLAN:   ->  Sort  (cost=66.79..67.35 rows=222 width=167) (actual time=1.815..1.815 rows=0.00 loops=1)
+
+QUERY PLAN:         Output: "Product".id, "Product"."vendorId", "Product"."categoryId", "Product".title, "Product".slug, "Product".description, "Product"."priceCents", "Product".stock, "Product".status, "Product"."createdAt", "Product"."updatedAt"
+
+QUERY PLAN:         Sort Key: "Product"."createdAt" DESC
+
+QUERY PLAN:         Sort Method: quicksort  Memory: 25kB
+
+QUERY PLAN:         Buffers: shared hit=6 read=3 dirtied=1
+
+QUERY PLAN:         ->  Bitmap Heap Scan on public."Product"  (cost=6.55..60.88 rows=222 width=167) (actual time=1.798..1.799 rows=0.00 loops=1)
+
+QUERY PLAN:               Output: "Product".id, "Product"."vendorId", "Product"."categoryId", "Product".title, "Product".slug, "Product".description, "Product"."priceCents", "Product".stock, "Product".status, "Product"."createdAt", "Product"."updatedAt"
+
+QUERY PLAN:               Recheck Cond: (("Product"."categoryId" = (InitPlan 1).col1) AND ("Product".status = 'PUBLISHED'::"ProductStatus"))
+
+QUERY PLAN:               Buffers: shared hit=3 read=3 dirtied=1
+
+QUERY PLAN:               ->  Bitmap Index Scan on "Product_categoryId_status_idx"  (cost=0.00..6.50 rows=222 width=0) (actual time=1.788..1.788 rows=0.00 loops=1)
+
+QUERY PLAN:                     Index Cond: (("Product"."categoryId" = (InitPlan 1).col1) AND ("Product".status = 'PUBLISHED'::"ProductStatus"))
+
+QUERY PLAN:                     Index Searches: 1
+
+QUERY PLAN:                     Buffers: shared hit=3 read=3 dirtied=1
+
+QUERY PLAN: Query Identifier: 2129724530059807361
+
+QUERY PLAN: Planning:
+
+QUERY PLAN:   Buffers: shared hit=78 read=12 dirtied=1
+
+QUERY PLAN: Planning Time: 8.174 ms
+
+QUERY PLAN: Execution Time: 1.861 ms

@@ -1,0 +1,74 @@
+
+> campusmart@1.0.0 build
+> next build
+
+Γû▓ Next.js 16.5.3 (Turbopack)
+- Environments: .env
+Γ£ô Running next.config.ts took 297ms
+
+  Creating an optimized production build ...
+Γ£ô Compiled successfully in 2.9s
+  Running TypeScript ...
+  Finished TypeScript in 6.5s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/13) ...
+node.exe : (node:15520) Warning: SECURITY WARNING: The SSL modes 'prefer', 
+'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:15520) Wa... 
+'verify-full'.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes 
+will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See [URL OMITTED] for libpq SSL mode 
+definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Generating static pages using 7 workers (3/13) 
+  Generating static pages using 7 workers (6/13) 
+  Generating static pages using 7 workers (9/13) 
+Γ£ô Generating static pages using 7 workers (13/13) in 4.1s
+  Finalizing page optimization ...
+
+Route (app)                   Revalidate  Expire
+Γöî Γùï /                                 1m      1y
+Γö£ Γùï /_not-found
+Γö£ ╞Æ /account/[[...path]]
+Γö£ ╞Æ /admin/[[...path]]
+Γö£ ╞Æ /api/auth/[...nextauth]
+Γö£ ╞Æ /api/auth/register
+Γö£ ╞Æ /api/products
+Γö£ ╞Æ /api/products/[id]/stock
+Γö£ ╞Æ /cart
+Γö£ ΓùÅ /categories/[...path]
+Γö£ ╞Æ /checkout
+Γö£ ╞Æ /checkout/confirmation
+Γö£ Γùï /help
+Γö£   /help/[...slug]
+Γöé Γö£ ΓùÅ /help/safety
+Γöé Γö£ ΓùÅ /help/reserving
+Γöé Γö£ ΓùÅ /help/selling
+Γöé Γöö ΓùÅ /help/wishlist
+Γö£ Γùï /login
+Γö£ Γùï /products                         1m      1y
+Γö£ ΓùÅ /products/[id]
+Γö£ ╞Æ /products/[id]/reviews
+Γö£ Γùï /register
+Γö£ ╞Æ /vendor/[[...path]]
+Γö£ ╞Æ /vendors
+Γöö ΓùÅ /vendors/[slug]
+
+
+Γùï  (Static)   prerendered as static content
+ΓùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+╞Æ  (Dynamic)  server-rendered on demand
+
+
+

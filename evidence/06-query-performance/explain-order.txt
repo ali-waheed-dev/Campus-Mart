@@ -1,0 +1,57 @@
+QUERY PLAN: Limit  (cost=31.56..31.59 rows=11 width=55) (actual time=4.899..4.904 rows=12.00 loops=1)
+
+QUERY PLAN:   Output: "Order".id, "Order"."buyerId", "Order".status, "Order"."totalCents", "Order"."createdAt", "Order"."updatedAt"
+
+QUERY PLAN:   Buffers: shared hit=1 read=14 dirtied=12
+
+QUERY PLAN:   InitPlan 1
+
+QUERY PLAN:     ->  Limit  (cost=0.00..0.02 rows=1 width=15) (actual time=0.621..0.623 rows=1.00 loops=1)
+
+QUERY PLAN:           Output: "Order_1"."buyerId"
+
+QUERY PLAN:           Buffers: shared read=1
+
+QUERY PLAN:           ->  Seq Scan on public."Order" "Order_1"  (cost=0.00..102.04 rows=5004 width=15) (actual time=0.621..0.621 rows=1.00 loops=1)
+
+QUERY PLAN:                 Output: "Order_1"."buyerId"
+
+QUERY PLAN:                 Buffers: shared read=1
+
+QUERY PLAN:   ->  Sort  (cost=31.54..31.57 rows=11 width=55) (actual time=4.898..4.900 rows=12.00 loops=1)
+
+QUERY PLAN:         Output: "Order".id, "Order"."buyerId", "Order".status, "Order"."totalCents", "Order"."createdAt", "Order"."updatedAt"
+
+QUERY PLAN:         Sort Key: "Order"."createdAt" DESC
+
+QUERY PLAN:         Sort Method: quicksort  Memory: 26kB
+
+QUERY PLAN:         Buffers: shared hit=1 read=14 dirtied=12
+
+QUERY PLAN:         ->  Bitmap Heap Scan on public."Order"  (cost=4.37..31.35 rows=11 width=55) (actual time=1.865..4.882 rows=12.00 loops=1)
+
+QUERY PLAN:               Output: "Order".id, "Order"."buyerId", "Order".status, "Order"."totalCents", "Order"."createdAt", "Order"."updatedAt"
+
+QUERY PLAN:               Recheck Cond: ("Order"."buyerId" = (InitPlan 1).col1)
+
+QUERY PLAN:               Heap Blocks: exact=12
+
+QUERY PLAN:               Buffers: shared hit=1 read=14 dirtied=12
+
+QUERY PLAN:               ->  Bitmap Index Scan on "Order_buyerId_createdAt_idx"  (cost=0.00..4.36 rows=11 width=0) (actual time=1.849..1.849 rows=12.00 loops=1)
+
+QUERY PLAN:                     Index Cond: ("Order"."buyerId" = (InitPlan 1).col1)
+
+QUERY PLAN:                     Index Searches: 1
+
+QUERY PLAN:                     Buffers: shared read=3
+
+QUERY PLAN: Query Identifier: 2893601820290874185
+
+QUERY PLAN: Planning:
+
+QUERY PLAN:   Buffers: shared hit=19 read=4 dirtied=1
+
+QUERY PLAN: Planning Time: 3.279 ms
+
+QUERY PLAN: Execution Time: 4.994 ms

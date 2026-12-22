@@ -1,0 +1,10 @@
+flowchart TD
+  Browser[Browser] --> App[Next.js App Router]
+  Browser --> API[Public product API routes]
+  App --> Server[Server components and actions]
+  App --> Auth[Auth.js]
+  Server --> Helpers[Application data helpers]
+  API --> Helpers
+  Helpers --> Prisma[Prisma PostgreSQL adapter]
+  Prisma --> PG[(PostgreSQL / Neon)]
+

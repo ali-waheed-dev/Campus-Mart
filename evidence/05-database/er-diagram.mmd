@@ -1,0 +1,17 @@
+erDiagram
+  User ||--o{ Vendor : owns
+  User ||--o{ Order : places
+  User ||--o{ Review : writes
+  User ||--o{ WishlistItem : saves
+  User ||--o| Cart : has
+  Vendor ||--o{ Product : lists
+  Category o|--o{ Category : parent_of
+  Category ||--o{ Product : classifies
+  Product ||--o{ ProductImage : has
+  Product ||--o{ OrderItem : appears_in
+  Product ||--o{ Review : receives
+  Product ||--o{ WishlistItem : saved_as
+  Product ||--o{ CartItem : added_as
+  Order ||--o{ OrderItem : contains
+  Cart ||--o{ CartItem : contains
+
